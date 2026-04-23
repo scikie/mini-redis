@@ -1,5 +1,9 @@
 # mini-redis
 
+> **Note**: 这是 [tokio-rs/mini-redis](https://github.com/tokio-rs/mini-redis) 的 fork，用于学习 Rust 和 Tokio。我在代码中添加了详细的中文注释以帮助理解。
+> 
+> 原项目地址: https://github.com/tokio-rs/mini-redis
+
 `mini-redis` is an incomplete, idiomatic implementation of a
 [Redis](https://redis.io) client and server built with
 [Tokio](https://tokio.rs).
