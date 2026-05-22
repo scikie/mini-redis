@@ -585,7 +585,10 @@ impl Handler {
             // read_frame返回None表示：
             // - 客户端正常关闭TCP连接（发送FIN包）
             // - 或者连接因错误而断开
-            // 此时应该优雅地结束这个Handler
+            //
+            // 函数返回Ok(())后，Handler持有的资源（Connection、
+            // Shutdown订阅、SemaphorePermit等）通过RAII机制自动
+            // drop清理，无需显式释放
             let frame = match maybe_frame {
                 Some(frame) => frame,
                 None => return Ok(()),
